@@ -1,0 +1,1865 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MASSA GROUP™ — Arquitectura, Ingeniería & Tecnología</title>
+<style>
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/cd5bf126b2c84ab41b25.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/6f2f5c3b1abc3d0bb035.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/cd5bf126b2c84ab41b25.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/6f2f5c3b1abc3d0bb035.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/cfa9a397d86f66c5c517.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/d80df8ff5aecd299a615.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/cfa9a397d86f66c5c517.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/d80df8ff5aecd299a615.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/99016932b273efa7d55b.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/571f3457dab507b6f2ce.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/99016932b273efa7d55b.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/571f3457dab507b6f2ce.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/99016932b273efa7d55b.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/571f3457dab507b6f2ce.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/952dddb45d2f96f71cbf.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/0640890476fc1198ab4d.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/952dddb45d2f96f71cbf.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/0640890476fc1198ab4d.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/952dddb45d2f96f71cbf.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/0640890476fc1198ab4d.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/952dddb45d2f96f71cbf.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/0640890476fc1198ab4d.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --font-arch: "Oswald", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Space Grotesk", sans-serif;
+
+  --bg: #0D0F0E;
+  --card: rgba(20, 23, 21, 0.90);
+  --text: #F5F3EE;
+  --muted: #A7A6A0;
+  --bronze: #D4B775;
+  --massa: #9CD01A;
+  --line: rgba(245, 243, 238, 0.12);
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;width:100%;height:100%;
+  background:#070807;color:var(--text);
+  overflow:hidden;font-family:var(--font-sans);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit;color:inherit}
+
+#stage{
+  position:absolute;width:1600px;height:900px;overflow:hidden;
+  transform-origin:0 0;background:var(--bg);
+}
+
+/* ================= ULTRA-CLEAN TOP NAVIGATION BAR ================= */
+#topNav{
+  position:absolute;top:0;left:0;right:0;height:64px;z-index:60;
+  background:rgba(13, 15, 14, 0.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 56px;
+}
+.brand-logo{
+  display:flex;align-items:center;gap:14px;cursor:pointer;
+}
+.brand-logo img{height:34px;width:auto;object-fit:contain}
+.nav-menu{
+  display:flex;align-items:center;gap:8px;
+}
+.nav-pill{
+  background:transparent;border:1px solid transparent;
+  color:var(--muted);font-family:var(--font-sans);font-size:13px;font-weight:500;
+  padding:8px 16px;border-radius:4px;cursor:pointer;transition:all .2s;
+}
+.nav-pill:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.nav-pill.active{
+  color:#090b08;background:var(--massa);font-weight:700;
+}
+.nav-right{
+  display:flex;align-items:center;gap:10px;
+}
+.icon-btn{
+  background:rgba(255,255,255,0.04);border:1px solid var(--line);
+  color:var(--text);font-size:13px;font-weight:600;
+  padding:8px 14px;border-radius:4px;cursor:pointer;transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--massa);color:var(--massa)}
+
+/* ================= ULTRA-CLEAN BOTTOM BAR ================= */
+#bottomBar{
+  position:absolute;bottom:0;left:0;right:0;height:54px;z-index:60;
+  background:rgba(13, 15, 14, 0.92);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 56px;
+}
+.dots-nav{
+  display:flex;align-items:center;gap:10px;
+}
+.dot{
+  width:28px;height:4px;background:rgba(255,255,255,0.16);
+  border-radius:2px;cursor:pointer;transition:all .25s;
+}
+.dot:hover{background:rgba(255,255,255,0.4)}
+.dot.active{width:48px;background:var(--massa)}
+
+.step-controls{
+  display:flex;align-items:center;gap:14px;
+}
+.ctrl-btn{
+  background:rgba(255,255,255,0.05);border:1px solid var(--line);
+  color:var(--text);font-family:var(--font-arch);font-size:13px;
+  letter-spacing:0.1em;padding:7px 18px;border-radius:4px;cursor:pointer;transition:all .2s;
+}
+.ctrl-btn:hover{background:var(--massa);color:#090b08;border-color:var(--massa)}
+#pageNum{
+  font-family:var(--font-arch);font-size:15px;font-weight:600;
+  color:var(--text);letter-spacing:0.12em;min-width:70px;text-align:center;
+}
+
+/* ================= SLIDE LAYOUTS (GENEROUS BREATHING ROOM) ================= */
+.slide{
+  position:absolute;top:64px;left:0;right:0;bottom:54px;
+  opacity:0;pointer-events:none;overflow:hidden;
+  transform:translate3d(40px,0,0);
+  transition:transform .6s cubic-bezier(.25,1,.5,1), opacity .5s ease;
+  z-index:5;
+}
+.slide.active{opacity:1;pointer-events:auto;transform:translate3d(0,0,0);z-index:10}
+.slide-canvas{position:absolute;inset:0;width:1600px;height:782px;pointer-events:none;z-index:1}
+.slide-body{
+  position:relative;z-index:4;width:100%;height:100%;
+  padding:42px 84px 36px;display:flex;flex-direction:column;justify-content:space-between;
+}
+
+/* Clean Section Title */
+.sec-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:24px;
+}
+.sec-tag{
+  font-family:var(--font-sans);font-size:11px;font-weight:700;
+  letter-spacing:0.22em;color:var(--bronze);text-transform:uppercase;
+  margin-bottom:6px;display:block;
+}
+.sec-title{
+  font-family:var(--font-arch);font-size:40px;font-weight:700;
+  line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:0.02em;
+}
+.sec-title em{
+  font-family:var(--font-serif);font-style:italic;font-weight:600;
+  text-transform:none;font-size:44px;color:var(--massa);padding-left:8px;
+}
+
+/* Primary Action Button */
+.btn-main{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 26px;border-radius:4px;
+  background:var(--massa);color:#090b08;
+  font-family:var(--font-arch);font-size:14px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  border:1px solid var(--massa);cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.btn-main:hover{background:var(--text);border-color:var(--text);transform:translateY(-2px)}
+.btn-main.ghost{
+  background:rgba(255,255,255,0.04);color:var(--text);border-color:rgba(255,255,255,0.22);
+}
+.btn-main.ghost:hover{border-color:var(--massa);color:var(--massa);background:rgba(156,208,26,0.08)}
+
+/* ================= SLIDE 01: MINIMALIST MONOGRAPH COVER (ZERO CLUTTER) ================= */
+.cover-center{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:0 120px;
+}
+.cover-logo{
+  height:115px;width:auto;object-fit:contain;margin-bottom:36px;
+  filter:drop-shadow(0 15px 40px rgba(0,0,0,0.6));
+}
+.cover-divider{
+  width:120px;height:2px;background:var(--massa);margin-bottom:32px;
+}
+.cover-title{
+  font-family:var(--font-arch);font-size:64px;font-weight:700;
+  line-height:1.05;letter-spacing:0.03em;text-transform:uppercase;margin:0 0 16px;
+}
+.cover-title em{
+  font-family:var(--font-serif);font-style:italic;font-weight:600;
+  text-transform:none;font-size:68px;color:var(--massa);display:block;margin-top:4px;
+}
+.cover-sub{
+  font-size:18px;color:var(--muted);max-width:640px;line-height:1.5;margin:0 0 42px;
+}
+
+/* ================= SLIDE 02: QUIÉNES SOMOS (VIDEO + 4 SIMPLE PILLARS) ================= */
+.about-grid{
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:42px;flex:1;align-items:center;
+}
+.video-container{
+  background:#000;border:1px solid var(--line);border-radius:6px;
+  overflow:hidden;position:relative;height:490px;box-shadow:0 25px 70px rgba(0,0,0,0.6);
+}
+.video-container video{width:100%;height:100%;object-fit:contain;display:block}
+.pillars-stack{
+  display:flex;flex-direction:column;gap:16px;
+}
+.pillar-item{
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--massa);
+  padding:20px 24px;border-radius:4px;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:20px;
+}
+.pillar-item:hover{transform:translateX(6px);border-color:var(--massa);background:rgba(156,208,26,0.07)}
+.pillar-num{
+  font-family:var(--font-arch);font-size:26px;font-weight:700;color:var(--massa);min-width:36px;
+}
+.pillar-text h3{font-family:var(--font-arch);font-size:20px;margin:0 0 4px;letter-spacing:0.03em}
+.pillar-text p{font-size:14.5px;color:var(--muted);margin:0}
+
+/* ================= SLIDE 03: CÓMO TRABAJAMOS (4 SIMPLE INTERACTIVE CARDS) ================= */
+.steps-4-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:10px;
+}
+.step-card-clean{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:32px 26px;cursor:pointer;transition:all .25s;
+  display:flex;flex-direction:column;justify-content:space-between;min-height:290px;
+}
+.step-card-clean:hover{border-color:rgba(255,255,255,0.35);transform:translateY(-4px)}
+.step-card-clean.active{
+  border-color:var(--massa);border-top:4px solid var(--massa);
+  background:rgba(156,208,26,0.08);transform:translateY(-6px);
+}
+.sc-num{
+  font-family:var(--font-arch);font-size:44px;font-weight:700;color:var(--bronze);
+  line-height:1;margin-bottom:18px;
+}
+.step-card-clean.active .sc-num{color:var(--massa)}
+.step-card-clean h3{font-family:var(--font-arch);font-size:24px;margin:0 0 10px;letter-spacing:0.02em}
+.step-card-clean p{font-size:15.5px;color:var(--muted);line-height:1.5;margin:0}
+
+.step-highlight-bar{
+  background:var(--card);border:1px solid var(--massa);border-left:5px solid var(--massa);
+  border-radius:6px;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;
+}
+.step-highlight-bar p{font-size:18px;margin:0;color:var(--text)}
+
+/* ================= SLIDES 04 & 05: CLEAN PORTFOLIO GALLERY ================= */
+.gallery-clean{
+  display:grid;grid-template-columns:280px 1fr;gap:28px;flex:1;min-height:0;
+}
+.gallery-menu{
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+}
+.g-btn{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  padding:12px 16px;cursor:pointer;text-align:left;transition:all .2s;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.g-btn:hover{border-color:rgba(255,255,255,0.3)}
+.g-btn.active{
+  background:var(--massa);color:#090b08;border-color:var(--massa);font-weight:700;
+}
+.g-btn b{font-family:var(--font-arch);font-size:15px;letter-spacing:0.03em}
+.g-btn span{font-size:12px;opacity:0.85}
+
+.gallery-stage{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:16px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.gallery-photo-box{
+  position:relative;width:100%;height:465px;border-radius:4px;overflow:hidden;
+  background:#070807;cursor:zoom-in;
+}
+.gallery-photo-box img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gallery-photo-box:hover img{transform:scale(1.015)}
+.gallery-caption-bar{
+  display:flex;justify-content:space-between;align-items:center;padding:14px 8px 2px;
+}
+.g-cap-left h3{
+  font-family:var(--font-arch);font-size:26px;margin:0 0 4px;
+  display:flex;align-items:center;gap:14px;
+}
+.g-cap-left h3 span{
+  font-family:var(--font-sans);font-size:13px;color:var(--bronze);
+  font-weight:600;letter-spacing:0.08em;
+}
+.g-cap-left p{font-size:15px;color:var(--muted);margin:0}
+
+/* ================= SLIDE 06 & 07: MASSA HOME 3D & 360° (CLEAN VISUAL SHOWCASE) ================= */
+.two-col-showcase{
+  display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;align-items:stretch;
+}
+.showcase-card{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:18px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.sc-photo{
+  width:100%;height:430px;border-radius:4px;overflow:hidden;
+  background:#060706;border:1px solid var(--line);cursor:zoom-in;
+}
+.sc-photo img{width:100%;height:100%;object-fit:contain}
+.sc-foot{
+  display:flex;justify-content:space-between;align-items:center;padding-top:14px;gap:16px;
+}
+.sc-foot h3{font-family:var(--font-arch);font-size:22px;margin:0 0 4px}
+.sc-foot p{font-size:14.5px;color:var(--muted);margin:0}
+
+/* ================= SLIDE 08: INGENIERÍA EN CAMPO & 5 REELS ================= */
+.field-clean-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:stretch;
+}
+.eng-4-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;flex:1;
+}
+.eng-person-card{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  overflow:hidden;display:flex;align-items:center;gap:16px;padding:12px;cursor:zoom-in;
+  transition:all .2s;
+}
+.eng-person-card:hover{border-color:var(--massa)}
+.eng-person-card img{width:105px;height:145px;object-fit:cover;object-position:50% 8%;border-radius:4px;flex-shrink:0}
+.eng-person-info b{display:block;font-family:var(--font-arch);font-size:20px;margin-bottom:4px}
+.eng-person-info span{display:block;font-size:13px;color:var(--massa);font-weight:600}
+.eng-person-info small{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+.reels-clean-stack{
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.reel-clean-btn{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:14px 20px;cursor:pointer;transition:all .2s;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.reel-clean-btn:hover{border-color:var(--massa);transform:translateX(6px);background:rgba(156,208,26,0.07)}
+.rc-left{display:flex;align-items:center;gap:16px}
+.rc-play{
+  background:var(--massa);color:#090b08;font-family:var(--font-arch);
+  font-size:13px;font-weight:700;padding:7px 12px;border-radius:4px;
+}
+.rc-left b{display:block;font-family:var(--font-arch);font-size:18px;letter-spacing:0.02em}
+.rc-left span{font-size:13.5px;color:var(--muted)}
+
+/* ================= SLIDE 09: ERP MASSA HUB (CLEAN & INTUITIVE) ================= */
+.erp-clean-layout{
+  display:grid;grid-template-columns:340px 1fr;gap:28px;flex:1;min-height:0;
+}
+.erp-tab-stack{
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.erp-simple-btn{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:16px 18px;cursor:pointer;text-align:left;transition:all .2s;
+}
+.erp-simple-btn:hover{border-color:rgba(255,255,255,0.3)}
+.erp-simple-btn.active{
+  border-color:var(--massa);border-left:4px solid var(--massa);
+  background:rgba(156,208,26,0.09);
+}
+.erp-simple-btn b{display:block;font-family:var(--font-arch);font-size:17px;margin-bottom:4px}
+.erp-simple-btn span{font-size:13px;color:var(--muted);line-height:1.35;display:block}
+
+/* ================= SLIDE 10: EQUIPO HUMANO (18 PROFESIONALES) ================= */
+.team-tabs-row{display:flex;gap:10px}
+.t-tab-btn{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  color:var(--muted);font-family:var(--font-arch);font-size:14px;
+  letter-spacing:0.06em;padding:9px 18px;cursor:pointer;transition:all .2s;
+}
+.t-tab-btn.active{background:var(--massa);color:#090b08;border-color:var(--massa);font-weight:700}
+.team-cards-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:16px;height:510px;
+}
+.team-cards-grid.cols-3{grid-template-columns:repeat(3,300px);justify-content:center}
+.team-cards-grid.cols-2{grid-template-columns:repeat(2,320px);justify-content:center}
+.team-cards-grid.cols-8{grid-template-columns:repeat(8,1fr);gap:10px}
+.person-card{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  cursor:zoom-in;transition:all .25s;
+}
+.person-card:hover{transform:translateY(-6px);border-color:var(--massa)}
+.person-photo{width:100%;height:405px;overflow:hidden;background:#141615}
+.team-cards-grid.cols-8 .person-photo{height:385px}
+.person-photo img{width:100%;height:124%;object-fit:cover;object-position:top center}
+.person-label{padding:12px;text-align:center;background:#0b0d0c;border-top:1px solid var(--line)}
+.person-label b{display:block;font-family:var(--font-arch);font-size:16px;letter-spacing:0.03em}
+.person-label span{display:block;font-size:11.5px;color:var(--bronze);margin-top:2px}
+
+/* ================= SLIDE 11: CLIENTES Y ALIADOS ================= */
+.logos-clean-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;
+}
+.logo-clean-card{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:16px 20px;display:flex;align-items:center;gap:16px;transition:all .2s;
+}
+.logo-clean-card:hover{border-color:var(--massa);transform:translateY(-3px)}
+.logo-white-box{
+  width:100px;height:72px;background:#fff;border-radius:4px;padding:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.logo-white-box img{max-width:100%;max-height:100%;object-fit:contain}
+.logo-clean-card b{display:block;font-family:var(--font-arch);font-size:17px;letter-spacing:0.03em}
+.logo-clean-card span{font-family:var(--font-serif);font-style:italic;font-size:15px;color:var(--bronze)}
+
+/* ================= SLIDE 12: CINEMATIC ARCHITECTURAL CLOSING (OUTRO) ================= */
+.outro-stage{
+  position:relative;z-index:5;width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px 80px 30px;
+}
+.outro-core-wrap{
+  position:relative;width:170px;height:170px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+}
+.outro-ring{
+  position:absolute;border-radius:50%;pointer-events:none;
+}
+.outro-ring.r1{
+  width:170px;height:170px;border:1px dashed rgba(212,183,117,0.45);
+  animation:outroSpin 24s linear infinite;
+}
+.outro-ring.r2{
+  width:136px;height:136px;border:1.5px solid rgba(156,208,26,0.35);
+  border-top-color:var(--massa);border-bottom-color:transparent;
+  animation:outroSpinRev 12s linear infinite;
+  box-shadow:0 0 35px rgba(156,208,26,0.18);
+}
+.outro-ring.r3{
+  width:104px;height:104px;
+  background:radial-gradient(circle, rgba(156,208,26,0.20) 0%, rgba(13,15,14,0.9) 75%);
+  border:1px solid rgba(245,243,238,0.18);
+}
+@keyframes outroSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes outroSpinRev{0%{transform:rotate(360deg)}100%{transform:rotate(0deg)}}
+
+.outro-cube{
+  position:relative;z-index:3;width:66px;height:66px;object-fit:contain;
+  filter:drop-shadow(0 0 22px rgba(156,208,26,0.55));
+}
+.outro-wordmark{
+  height:48px;width:auto;object-fit:contain;margin-bottom:16px;
+  filter:drop-shadow(0 10px 28px rgba(0,0,0,0.6));
+}
+.outro-horizon-line{
+  width:240px;height:2px;margin-bottom:20px;
+  background:linear-gradient(90deg,transparent,var(--bronze),var(--massa),var(--bronze),transparent);
+  box-shadow:0 0 20px rgba(156,208,26,0.45);
+}
+.outro-headline{
+  font-family:var(--font-arch);font-size:54px;font-weight:700;
+  line-height:1.05;letter-spacing:0.03em;text-transform:uppercase;
+  margin:0 0 26px;color:var(--text);
+}
+.outro-headline em{
+  font-family:var(--font-serif);font-style:italic;font-weight:600;
+  text-transform:none;font-size:58px;color:var(--massa);
+  display:block;margin-top:4px;
+}
+
+.outro-pillars-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  width:100%;max-width:1180px;margin-bottom:26px;text-align:left;
+}
+.outro-pillar-card{
+  background:linear-gradient(155deg,rgba(24,28,25,0.92),rgba(14,16,15,0.96));
+  border:1px solid var(--line);border-top:3px solid var(--massa);
+  border-radius:6px;padding:18px 22px;transition:all .25s;
+  box-shadow:0 18px 45px rgba(0,0,0,0.45);
+}
+.outro-pillar-card:nth-child(2){border-top-color:var(--bronze)}
+.outro-pillar-card:hover{transform:translateY(-5px);border-color:var(--massa)}
+.outro-pillar-card small{
+  display:block;font-family:var(--font-sans);font-size:10.5px;
+  color:var(--bronze);letter-spacing:0.18em;font-weight:700;margin-bottom:6px;
+}
+.outro-pillar-card b{
+  display:block;font-family:var(--font-arch);font-size:20px;
+  letter-spacing:0.03em;color:var(--text);margin-bottom:4px;
+}
+.outro-pillar-card span{
+  display:block;font-size:13.8px;color:var(--muted);line-height:1.42;
+}
+
+.outro-contact-bar{
+  width:100%;max-width:1180px;
+  background:rgba(18,21,19,0.94);border:1px solid rgba(156,208,26,0.38);
+  border-radius:6px;padding:16px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.65);
+}
+.oc-items{
+  display:flex;align-items:center;gap:28px;text-align:left;
+}
+.oc-item{
+  border-right:1px solid var(--line);padding-right:28px;
+}
+.oc-item:last-child{border-right:none;padding-right:0}
+.oc-item small{
+  display:block;font-size:10px;color:var(--bronze);
+  letter-spacing:0.16em;text-transform:uppercase;font-weight:700;margin-bottom:3px;
+}
+.oc-item b{
+  font-family:var(--font-arch);font-size:17px;letter-spacing:0.04em;color:var(--text);
+}
+.oc-actions{
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+
+/* ================= MODALS ================= */
+#lightbox,#liveWebModal,#notesDrawer{
+  display:none;position:absolute;inset:0;z-index:95;
+  background:rgba(6,7,6,0.94);backdrop-filter:blur(14px);
+  align-items:center;justify-content:center;padding:32px;
+}
+#lightbox.open,#liveWebModal.open{display:flex}
+#lightbox{flex-direction:column;gap:14px;cursor:zoom-out}
+#lightbox img{max-width:94%;max-height:84%;object-fit:contain;border:1px solid var(--massa)}
+#lightboxCaption{font-family:var(--font-arch);font-size:15px;color:var(--text);background:#0c0e0d;padding:8px 22px;border:1px solid var(--massa);letter-spacing:0.1em}
+
+.web-modal-box{
+  width:1360px;height:790px;background:#090b0a;border:1px solid var(--massa);
+  border-radius:6px;display:flex;flex-direction:column;overflow:hidden;
+}
+.wm-header{
+  height:54px;background:#0e110f;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+}
+.wm-body{flex:1;background:#050605}
+.wm-body iframe{width:100%;height:100%;border:none}
+
+#notesDrawer{
+  inset:auto 56px 66px 56px;height:auto;max-width:820px;
+  background:#0e110f;border:1px solid var(--massa);border-radius:6px;
+  padding:20px 26px;z-index:85;
+}
+#notesDrawer.open{display:block}
+</style>
+<style>/* El PDF original se comparte por separado. */ a[href*=".pdf"] { display: none !important; }</style>
+</head>
+<body>
+<main id="stage">
+
+  <!-- ================= CLEAN TOP NAVIGATION (6 INTUITIVE SECTIONS) ================= -->
+  <header id="topNav">
+    <div class="brand-logo" onclick="goto(0)">
+      <img src="assets/35fc8a9a4175bc62543e.png" alt="Massa Group">
+    </div>
+    <nav class="nav-menu">
+      <button class="nav-pill active" data-group="0" onclick="goto(0)">Inicio</button>
+      <button class="nav-pill" data-group="1" onclick="goto(1)">Quiénes Somos</button>
+      <button class="nav-pill" data-group="2" onclick="goto(3)">Portafolio</button>
+      <button class="nav-pill" data-group="3" onclick="goto(5)">Tecnología 3D</button>
+      <button class="nav-pill" data-group="4" onclick="goto(7)">Obras y Control</button>
+      <button class="nav-pill" data-group="5" onclick="goto(9)">Equipo y Contacto</button>
+    </nav>
+    <div class="nav-right">
+      <a class="icon-btn" href="./contenido%20obras/PORTAFOLIO%20MASSA%20(2).pdf" target="_blank" rel="noopener" style="border-color:var(--bronze);color:var(--bronze);text-decoration:none" title="Abrir el archivo PDF original en máxima definición">📄 Portafolio PDF ↗</a>
+      <button class="icon-btn" onclick="toggleNotes()" title="Guía de orador (Tecla N)">Guía (N)</button>
+      <button class="icon-btn" onclick="fullscreen()" title="Pantalla Completa (Tecla F)">Pantalla Completa ⛶</button>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE 01: MINIMALIST COVER (ZERO CLUTTER) ================= -->
+  <section class="slide active" data-group="0" data-notes="[01 · BIENVENIDA] Bienvenida a Massa Group. Esta presentación interactiva fue diseñada para mostrarte de manera visual y clara cómo trabajamos, nuestros proyectos reales, nuestras plataformas 3D y el equipo que hará realidad tu proyecto personal.">
+    <canvas class="slide-canvas" id="canvas_1" width="1600" height="782"></canvas>
+    <div class="cover-center">
+      <img class="cover-logo" src="assets/35fc8a9a4175bc62543e.png" alt="Massa Group">
+      <div class="cover-divider"></div>
+      <h1 class="cover-title">
+        DISEÑAMOS TU VISIÓN.
+        <em>Construimos con certeza.</em>
+      </h1>
+      <p class="cover-sub">
+        Arquitectura de autor, ingeniería civil en campo y tecnología 3D propia al servicio de tu proyecto personal.
+      </p>
+      <button class="btn-main" onclick="next()">INICIAR RECORRIDO →</button>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 02: QUIÉNES SOMOS (VIDEO + 4 SIMPLE PILLARS) ================= -->
+  <section class="slide" data-group="1" data-notes="[02 · QUIÉNES SOMOS] Massa Group integra cuatro áreas bajo una misma dirección en nuestra sede de Caobos: Arquitectura y Diseño, Ingeniería Residente en Obra, Desarrollo de Software y Multimedia 3D, y Dirección Financiera y Contable.">
+    <canvas class="slide-canvas" id="canvas_2" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">01 · LA EMPRESA</span>
+          <h2 class="sec-title">CUATRO ÁREAS INTEGRADAS <em>para tu tranquilidad.</em></h2>
+        </div>
+        <button class="btn-main ghost" onclick="replayBrand(event)">↻ Reproducir Video</button>
+      </div>
+
+      <div class="about-grid">
+        <div class="video-container">
+          <video id="brandVideo" controls playsinline preload="auto" src="assets/022f0d48799b2fb2b1dd.mp4" poster="assets/b4b20c469915c7f74244.png"></video>
+        </div>
+
+        <div class="pillars-stack">
+          <div class="pillar-item" onclick="goto(3)">
+            <div class="pillar-num">01</div>
+            <div class="pillar-text">
+              <h3>ARQUITECTURA A TU MEDIDA</h3>
+              <p>5 arquitectos de planta dedicados a diseñar cada espacio según tu estilo de vida.</p>
+            </div>
+          </div>
+          <div class="pillar-item" onclick="goto(7)">
+            <div class="pillar-num">02</div>
+            <div class="pillar-text">
+              <h3>INGENIERÍA PERMANENTE EN OBRA</h3>
+              <p>Ingenieras residentes fijas en terreno supervisando calidad, estructura y seguridad.</p>
+            </div>
+          </div>
+          <div class="pillar-item" onclick="goto(5)">
+            <div class="pillar-num">03</div>
+            <div class="pillar-text">
+              <h3>TECNOLOGÍA 3D Y SOFTWARE PROPIO</h3>
+              <p>Recorres tu proyecto en 3D/360° y controlamos la obra con nuestro sistema ERP.</p>
+            </div>
+          </div>
+          <div class="pillar-item" onclick="goto(8)">
+            <div class="pillar-num">04</div>
+            <div class="pillar-text">
+              <h3>RESPALDO FINANCIERO Y CONTABLE</h3>
+              <p>Equipo administrativo y revisoría fiscal para cuidar cada peso de tu presupuesto.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 03: CÓMO TRABAJAMOS (4 SIMPLE STEPS) ================= -->
+  <section class="slide" data-group="1" data-notes="[03 · CÓMO TRABAJAMOS] Nuestro método es claro y transparente en 4 pasos: 1) Escucha y diseño arquitectónico, 2) Exploración en 3D y 360° antes de construir, 3) Obra controlada por ingenieras residentes y software ERP, y 4) Videos semanales de avance hasta la entrega.">
+    <canvas class="slide-canvas" id="canvas_3" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">02 · NUESTRO MÉTODO</span>
+          <h2 class="sec-title">CÓMO HACEMOS REALIDAD <em>tu proyecto paso a paso.</em></h2>
+        </div>
+      </div>
+
+      <div class="steps-4-grid" id="stepsGrid">
+        
+          <div class="step-card-clean active" onclick="selectSimpleStep(0)">
+            <div>
+              <div class="sc-num">01</div>
+              <h3>Escucha & Diseño</h3>
+              <p>Diseñamos a la medida de tu lote y tu estilo de vida.</p>
+            </div>
+            <span style="font-size:12px;color:var(--massa);font-weight:700">Ver beneficio →</span>
+          </div>
+        
+          <div class="step-card-clean " onclick="selectSimpleStep(1)">
+            <div>
+              <div class="sc-num">02</div>
+              <h3>Experiencia 3D y 360°</h3>
+              <p>Recorres tu proyecto en nuestra plataforma antes de construir.</p>
+            </div>
+            <span style="font-size:12px;color:var(--massa);font-weight:700">Ver beneficio →</span>
+          </div>
+        
+          <div class="step-card-clean " onclick="selectSimpleStep(2)">
+            <div>
+              <div class="sc-num">03</div>
+              <h3>Obra Controlada</h3>
+              <p>Ingenieras residentes en campo y control en software propio.</p>
+            </div>
+            <span style="font-size:12px;color:var(--massa);font-weight:700">Ver beneficio →</span>
+          </div>
+        
+          <div class="step-card-clean " onclick="selectSimpleStep(3)">
+            <div>
+              <div class="sc-num">04</div>
+              <h3>Videos de Avance & Entrega</h3>
+              <p>Ves avanzar tu obra en video hasta recibir las llaves.</p>
+            </div>
+            <span style="font-size:12px;color:var(--massa);font-weight:700">Ver beneficio →</span>
+          </div>
+        
+      </div>
+
+      <div class="step-highlight-bar">
+        <p id="stepBenefitText"><strong>Paso 01 — Escucha &amp; Diseño:</strong> Te entregamos planos arquitectónicos completos, diseño interior y más de 24 renders fotorrealistas.</p>
+        <button class="btn-main" onclick="next()">Ver Portafolio →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 04: PORTAFOLIO RESIDENCIAL (CLEAN HD) ================= -->
+  <section class="slide" data-group="2" data-notes="[04 · PORTAFOLIO RESIDENCIAL] Explora 8 residencias reales diseñadas por Massa Group. Haz clic en los nombres a la izquierda para cambiar de proyecto o haz clic sobre la foto para verla en pantalla completa.">
+    <canvas class="slide-canvas" id="canvas_4" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">03 · PORTAFOLIO RESIDENCIAL</span>
+          <h2 class="sec-title">PROYECTOS PERSONALES <em>y residencias de autor.</em></h2>
+        </div>
+        <div style="display:flex;gap:10px">
+          <a class="btn-main ghost" id="resPdfLink" href="./contenido%20obras/PORTAFOLIO%20MASSA%20(2).pdf#page=17" target="_blank" rel="noopener">📄 Abrir en PDF Original ↗</a>
+          <a class="btn-main ghost" href="./contenido%20obras/PORTAFOLIO%20MASSA%20(2).pdf" download="PORTAFOLIO_MASSA_GROUP.pdf">⬇ Descargar PDF</a>
+          <button class="btn-main ghost" id="resFullSheetBtn" onclick="openImgLightbox('assets/13c6d62a317f617e5f75.jpg', 'Hacienda Club B4')">Ver Ficha Completa</button>
+          <button class="btn-main" onclick="openImgLightbox(document.getElementById('resPhoto').src, document.getElementById('resName').textContent)">Ampliar Imagen ⛶</button>
+        </div>
+      </div>
+
+      <div class="gallery-clean">
+        <div class="gallery-menu" id="resMenu">
+          
+            <button class="g-btn active" onclick="selectRes(0)">
+              <b>Hacienda Club B4</b>
+              <span>720 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectRes(1)">
+              <b>Casa Ibiza F26</b>
+              <span>515 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectRes(2)">
+              <b>Tramontti C43-C44</b>
+              <span>398 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectRes(3)">
+              <b>Altos de Chinaquillo</b>
+              <span>390 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectRes(4)">
+              <b>Hacienda Club A3</b>
+              <span>370 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectRes(5)">
+              <b>Tramontti H12</b>
+              <span>285 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectRes(6)">
+              <b>Villa Catherine</b>
+              <span>240 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectRes(7)">
+              <b>Conjunto Ibiza</b>
+              <span>1.475 m²</span>
+            </button>
+          
+        </div>
+
+        <div class="gallery-stage">
+          <div class="gallery-photo-box" onclick="openImgLightbox(document.getElementById('resPhoto').src, document.getElementById('resName').textContent)">
+            <img id="resPhoto" src="assets/a23af962e5514369d75c.jpg" alt="Hacienda Club B4">
+          </div>
+          <div class="gallery-caption-bar">
+            <div class="g-cap-left">
+              <h3>
+                <strong id="resName">Hacienda Club B4</strong>
+                <span id="resMeta">720 m² · Villa del Rosario</span>
+              </h3>
+              <p id="resDesc">Residencia de lujo en piedra natural, madera y doble altura.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 05: PORTAFOLIO COMERCIAL Y GRAN ESCALA ================= -->
+  <section class="slide" data-group="2" data-notes="[05 · OBRAS DE GRAN ESCALA] Además de vivienda personalizada, contamos con la experiencia y solidez de haber diseñado centros comerciales, hoteles 5 estrellas, edificios multifamiliares y parques urbanos de más de 5.000 m².">
+    <canvas class="slide-canvas" id="canvas_5" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">04 · RESPALDO Y TRAYECTORIA</span>
+          <h2 class="sec-title">GRANDES OBRAS COMERCIALES <em>y urbanas (+26.400 m²).</em></h2>
+        </div>
+        <div style="display:flex;gap:10px">
+          <a class="btn-main ghost" id="comPdfLink" href="./contenido%20obras/PORTAFOLIO%20MASSA%20(2).pdf#page=12" target="_blank" rel="noopener">📄 Abrir en PDF Original ↗</a>
+          <a class="btn-main ghost" href="./contenido%20obras/PORTAFOLIO%20MASSA%20(2).pdf" download="PORTAFOLIO_MASSA_GROUP.pdf">⬇ Descargar PDF</a>
+          <button class="btn-main ghost" id="comFullSheetBtn" onclick="openImgLightbox('assets/fae936ce0b786c2b619d.jpg', 'Parque Santiago H.')">Ver Ficha Completa</button>
+          <button class="btn-main" onclick="openImgLightbox(document.getElementById('comPhoto').src, document.getElementById('comName').textContent)">Ampliar Imagen ⛶</button>
+        </div>
+      </div>
+
+      <div class="gallery-clean">
+        <div class="gallery-menu" id="comMenu">
+          
+            <button class="g-btn active" onclick="selectCom(0)">
+              <b>Parque Santiago H.</b>
+              <span>5.700 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectCom(1)">
+              <b>C.C. La Gran Vía</b>
+              <span>5.390 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectCom(2)">
+              <b>Hotel Faranda</b>
+              <span>3.470 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectCom(3)">
+              <b>C.C. El Surtidor</b>
+              <span>2.500 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectCom(4)">
+              <b>Edificio Vdara</b>
+              <span>1.500 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectCom(5)">
+              <b>Edificio VIWO</b>
+              <span>1.500 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectCom(6)">
+              <b>Restaurante Nan King</b>
+              <span>515 m²</span>
+            </button>
+          
+            <button class="g-btn " onclick="selectCom(7)">
+              <b>Oficinas Río Campo</b>
+              <span>370 m²</span>
+            </button>
+          
+        </div>
+
+        <div class="gallery-stage">
+          <div class="gallery-photo-box" onclick="openImgLightbox(document.getElementById('comPhoto').src, document.getElementById('comName').textContent)">
+            <img id="comPhoto" src="assets/9805e6c862f662751bd2.jpg" alt="Parque Santiago H.">
+          </div>
+          <div class="gallery-caption-bar">
+            <div class="g-cap-left">
+              <h3>
+                <strong id="comName">Parque Santiago H.</strong>
+                <span id="comMeta">5.700 m² · Los Patios Km 8</span>
+              </h3>
+              <p id="comDesc">Megaproyecto urbano recreativo y deportivo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 06: PLATAFORMA MASSA HOME (3D & 360°) ================= -->
+  <section class="slide" data-group="3" data-notes="[06 · PLATAFORMA MASSA HOME] Nuestro equipo de Ingeniería Multimedia desarrolló MASSA HOME para que nuestros clientes exploren sus proyectos en internet con calidad cinematográfica, galería de renders, planos y bitácora privada de obra.">
+    <canvas class="slide-canvas" id="canvas_6" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">05 · TECNOLOGÍA PARA EL CLIENTE</span>
+          <h2 class="sec-title">PLATAFORMA MASSA HOME: <em>tu proyecto en línea.</em></h2>
+        </div>
+        <button class="btn-main" onclick="openLivePlatform('https://massa-3d-portal.vercel.app/', 'PORTAL MASSA HOME 3D')">🌐 Abrir MASSA HOME en Vivo</button>
+      </div>
+
+      <div class="two-col-showcase">
+        <div class="showcase-card">
+          <div class="sc-photo" onclick="openImgLightbox('assets/3fb383fda8061407a3a5.jpg', 'PORTAL PRINCIPAL MASSA HOME')">
+            <img src="assets/3fb383fda8061407a3a5.jpg" alt="Portal Massa Home">
+          </div>
+          <div class="sc-foot">
+            <div>
+              <h3>Portal de Proyectos Massa Home</h3>
+              <p>Acceso desde celular o computador a recorridos 360°, modelos 3D y bitácora privada de avance.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <div class="sc-photo" onclick="openImgLightbox('assets/852915fe1babd95e0292.jpg', 'EXPEDIENTE INTERACTIVO CASA IBIZA A14')">
+            <img src="assets/852915fe1babd95e0292.jpg" alt="Casa Ibiza A14">
+          </div>
+          <div class="sc-foot">
+            <div>
+              <h3>Expediente Digital de Tu Proyecto</h3>
+              <p>Incluye 24+ renders en alta definición, planos técnicos 2D y ficha normativa en un solo lugar.</p>
+            </div>
+            <button class="btn-main ghost" onclick="openLivePlatform('https://massa-3d-portal.vercel.app/ibiza-a14', 'CASA IBIZA A14')">Ver en Vivo ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 07: MAQUETA 3D INTERACTIVA Y RECORRIDO 360° ================= -->
+  <section class="slide" data-group="3" data-notes="[07 · MAQUETA 3D Y TOUR 360°] En MASSA HOME puedes abrir los pisos de tu casa en 3D como una maqueta interactiva para revisar cada espacio interior, o caminarla en 360° habitación por habitación antes de colocar el primer ladrillo.">
+    <canvas class="slide-canvas" id="canvas_7" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">06 · VISUALIZACIÓN 3D Y 360°</span>
+          <h2 class="sec-title">EXPLORA CADA PISO <em>antes de construirlo.</em></h2>
+        </div>
+      </div>
+
+      <div class="two-col-showcase">
+        <div class="showcase-card">
+          <div class="sc-photo" onclick="openImgLightbox('assets/f8305b26689afaf303da.jpg', 'MAQUETA 3D CON APERTURA DE PISOS Y REALIDAD AUMENTADA')">
+            <img src="assets/f8305b26689afaf303da.jpg" alt="Visor 3D Ibiza A14">
+          </div>
+          <div class="sc-foot">
+            <div>
+              <h3>Maqueta 3D con Apertura de Pisos</h3>
+              <p>Separa las plantas en 3D para ver la distribución interior y proyéctala en Realidad Aumentada.</p>
+            </div>
+            <button class="btn-main" onclick="openLivePlatform('https://massa-3d-portal.vercel.app/visor-3d/ibiza-a14', 'MAQUETA 3D · IBIZA A14')">Probar 3D ↗</button>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <div class="sc-photo" onclick="openImgLightbox('assets/aef30f35c170db830f29.jpg', 'RECORRIDO VIRTUAL 360° · HACIENDA CLUB F22')">
+            <img src="assets/aef30f35c170db830f29.jpg" alt="Tour 360 Hacienda Club F22">
+          </div>
+          <div class="sc-foot">
+            <div>
+              <h3>Recorrido Virtual 360° por Habitación</h3>
+              <p>Camina virtualmente por los 12 ambientes de la casa con minimapa interactivo por nivel.</p>
+            </div>
+            <button class="btn-main ghost" onclick="openLivePlatform('https://massa-3d-portal.vercel.app/hacienda-f22', 'TOUR 360° · HACIENDA F22')">Probar 360° ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 08: INGENIERÍA EN CAMPO Y VIDEOS DE OBRA ================= -->
+  <section class="slide" data-group="4" data-notes="[08 · INGENIERÍA Y VIDEOS DE OBRA] En cada obra tenemos ingenieras residentes fijas supervisando la calidad constructiva y un equipo audiovisual que graba el avance real. Haz clic en cualquiera de los 5 videos a la derecha para ver nuestras obras en curso.">
+    <canvas class="slide-canvas" id="canvas_8" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">07 · SUPERVISIÓN Y CONTENIDO DE OBRA</span>
+          <h2 class="sec-title">INGENIERÍA EN TERRENO <em>y videos reales de avance.</em></h2>
+        </div>
+      </div>
+
+      <div class="field-clean-grid">
+        <div class="eng-4-grid">
+          <div class="eng-person-card" onclick="openImgLightbox('assets/b02cc1b5e9b40462b88c.jpg', 'ING. KARLA PEÑA · INGENIERA RESIDENTE')">
+            <img src="assets/b02cc1b5e9b40462b88c.jpg" alt="Karla Peña">
+            <div class="eng-person-info">
+              <b>Karla Peña</b>
+              <span>Ingeniera Residente</span>
+              <small>Supervisión diaria de obra, calidad y programación en campo.</small>
+            </div>
+          </div>
+          <div class="eng-person-card" onclick="openImgLightbox('assets/6a8ebd434b75da0ec73b.jpg', 'ING. LEIDY CÁRDENAS · INGENIERA RESIDENTE')">
+            <img src="assets/6a8ebd434b75da0ec73b.jpg" alt="Leidy Cárdenas">
+            <div class="eng-person-info">
+              <b>Leidy Cárdenas</b>
+              <span>Ingeniera Residente</span>
+              <small>Control técnico de estructuras, materiales y acabados.</small>
+            </div>
+          </div>
+          <div class="eng-person-card" onclick="openImgLightbox('assets/fb371051f4f0e6bcbc09.jpg', 'JEAN ARENAS · SEGURIDAD EN OBRA')">
+            <img src="assets/fb371051f4f0e6bcbc09.jpg" alt="Jean Arenas">
+            <div class="eng-person-info">
+              <b>Jean Arenas</b>
+              <span>Seguridad en Obra (SST)</span>
+              <small>Cumplimiento normativo y protección integral del personal.</small>
+            </div>
+          </div>
+          <div class="eng-person-card" onclick="openImgLightbox('assets/b1bf9cf3d5f2674ed619.jpg', 'DAVID GALINDO · DIRECTOR AUDIOVISUAL')">
+            <img src="assets/b1bf9cf3d5f2674ed619.jpg" alt="David Galindo">
+            <div class="eng-person-info">
+              <b>David Galindo</b>
+              <span>Director Audiovisual</span>
+              <small>Registro constante de avances con drones y video profesional.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="reels-clean-stack">
+          
+            <div class="reel-clean-btn" onclick="openLivePlatform('https://www.instagram.com/reel/DgF3tPhSxNQ/embed', 'Video 01 · Supervisión de Estructura en Campo', 'https://www.instagram.com/reel/DgF3tPhSxNQ/')">
+              <div class="rc-left">
+                <span class="rc-play">▶ Video 01</span>
+                <div>
+                  <b>Supervisión de Estructura en Campo</b>
+                  <span>Ingeniería residente verificando aceros y concretos</span>
+                </div>
+              </div>
+              <span style="font-family:var(--font-arch);font-size:13px;color:var(--bronze)">Ver Video ↗</span>
+            </div>
+          
+            <div class="reel-clean-btn" onclick="openLivePlatform('https://www.instagram.com/reel/Df79dXbyYGb/embed', 'Video 02 · Del Diseño 3D a la Obra Real', 'https://www.instagram.com/reel/Df79dXbyYGb/')">
+              <div class="rc-left">
+                <span class="rc-play">▶ Video 02</span>
+                <div>
+                  <b>Del Diseño 3D a la Obra Real</b>
+                  <span>Seguimiento audiovisual del avance constructivo</span>
+                </div>
+              </div>
+              <span style="font-family:var(--font-arch);font-size:13px;color:var(--bronze)">Ver Video ↗</span>
+            </div>
+          
+            <div class="reel-clean-btn" onclick="openLivePlatform('https://www.instagram.com/reel/Df5fWToS8J-/embed', 'Video 03 · Control de Calidad y Seguridad', 'https://www.instagram.com/reel/Df5fWToS8J-/')">
+              <div class="rc-left">
+                <span class="rc-play">▶ Video 03</span>
+                <div>
+                  <b>Control de Calidad y Seguridad</b>
+                  <span>Coordinación técnica de cuadrillas en terreno</span>
+                </div>
+              </div>
+              <span style="font-family:var(--font-arch);font-size:13px;color:var(--bronze)">Ver Video ↗</span>
+            </div>
+          
+            <div class="reel-clean-btn" onclick="openLivePlatform('https://www.instagram.com/reel/DeKHJz0Sdbp/embed', 'Video 04 · Tomas con Dron y Detalle de Obra', 'https://www.instagram.com/reel/DeKHJz0Sdbp/')">
+              <div class="rc-left">
+                <span class="rc-play">▶ Video 04</span>
+                <div>
+                  <b>Tomas con Dron y Detalle de Obra</b>
+                  <span>Producción del equipo de Marketing y Audiovisuales</span>
+                </div>
+              </div>
+              <span style="font-family:var(--font-arch);font-size:13px;color:var(--bronze)">Ver Video ↗</span>
+            </div>
+          
+            <div class="reel-clean-btn" onclick="openLivePlatform('https://www.instagram.com/reel/DaELUeYykdH/embed', 'Video 05 · El Sello Massa Group en Terreno', 'https://www.instagram.com/reel/DaELUeYykdH/')">
+              <div class="rc-left">
+                <span class="rc-play">▶ Video 05</span>
+                <div>
+                  <b>El Sello Massa Group en Terreno</b>
+                  <span>Arquitectos e ingenieros trabajando en equipo</span>
+                </div>
+              </div>
+              <span style="font-family:var(--font-arch);font-size:13px;color:var(--bronze)">Ver Video ↗</span>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 09: SISTEMA ERP MASSA HUB ================= -->
+  <section class="slide" data-group="4" data-notes="[09 · SISTEMA ERP MASSA HUB] Para que tu presupuesto esté siempre seguro, gestionamos toda la operación con MASSA HUB, nuestro propio software administrativo donde controlamos a los 94 operarios, las actas semanales y los pagos con doble firma de revisión.">
+    <canvas class="slide-canvas" id="canvas_9" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">08 · CONTROL ADMINISTRATIVO</span>
+          <h2 class="sec-title">SISTEMA MASSA HUB: <em>orden total en tu presupuesto.</em></h2>
+        </div>
+        <button class="btn-main" onclick="openLivePlatform('https://massa-hub-three.vercel.app/', 'SISTEMA ERP MASSA HUB')">⚙ Abrir Sistema MASSA HUB</button>
+      </div>
+
+      <div class="erp-clean-layout">
+        <div class="erp-tab-stack" id="erpStack">
+          
+            <button class="erp-simple-btn active" onclick="selectCleanErp(0)">
+              <b>1. Panel General de Obras</b>
+              <span>Monitoreo en vivo de nuestros 94 operarios activos y 15 proyectos en ejecución.</span>
+            </button>
+          
+            <button class="erp-simple-btn " onclick="selectCleanErp(1)">
+              <b>2. Registro de Actividades</b>
+              <span>Cada actividad de obra se registra con fecha, contratista y cantidades exactas.</span>
+            </button>
+          
+            <button class="erp-simple-btn " onclick="selectCleanErp(2)">
+              <b>3. Revisión y Doble Firma</b>
+              <span>Todo pago exige firma de elaboración y firma de revisión técnica de ingeniería.</span>
+            </button>
+          
+            <button class="erp-simple-btn " onclick="selectCleanErp(3)">
+              <b>4. Personal Certificado</b>
+              <span>Directorio verificado de 76 maestros contratistas, arquitectos e ingenieros.</span>
+            </button>
+          
+            <button class="erp-simple-btn " onclick="selectCleanErp(4)">
+              <b>5. Control de Anticipos</b>
+              <span>Cuentas claras y descuentos automáticos para evitar sobrecostos en tu proyecto.</span>
+            </button>
+          
+        </div>
+
+        <div class="gallery-stage">
+          <div class="gallery-photo-box" style="height:490px" onclick="openImgLightbox(document.getElementById('erpPhoto').src, document.getElementById('erpCaptionTitle').textContent)">
+            <img id="erpPhoto" src="assets/69d81fbf3eb13fdd0b83.jpg" alt="MASSA HUB" style="object-fit:contain">
+          </div>
+          <div class="gallery-caption-bar">
+            <div class="g-cap-left">
+              <p id="erpCaptionTitle" style="color:var(--text);font-weight:600">1. Panel General de Obras — Monitoreo en vivo de nuestros 94 operarios activos y 15 proyectos en ejecución.</p>
+            </div>
+            <button class="btn-main ghost" style="padding:8px 16px;font-size:12px" onclick="openImgLightbox(document.getElementById('erpPhoto').src, document.getElementById('erpCaptionTitle').textContent)">Ampliar Pantalla ⛶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 10: EQUIPO HUMANO (18 PROFESIONALES) ================= -->
+  <section class="slide" data-group="5" data-notes="[10 · NUESTRO EQUIPO] Conoce a los 18 profesionales de planta que conforman Massa Group. Selecciona cualquiera de las 4 áreas arriba para ver a nuestros arquitectos, ingenieros residentes, equipo de software/audiovisual y equipo administrativo.">
+    <canvas class="slide-canvas" id="canvas_10" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">09 · TALENTO HUMANO</span>
+          <h2 class="sec-title">18 PROFESIONALES <em>detrás de tu proyecto.</em></h2>
+        </div>
+        <div class="team-tabs-row" id="teamTabsRow">
+          
+            <button class="t-tab-btn active" onclick="selectCleanTeam(0)">Arquitectura y Diseño (5)</button>
+          
+            <button class="t-tab-btn " onclick="selectCleanTeam(1)">Ingeniería de Obra (3)</button>
+          
+            <button class="t-tab-btn " onclick="selectCleanTeam(2)">Software y Audiovisual (2)</button>
+          
+            <button class="t-tab-btn " onclick="selectCleanTeam(3)">Administración y Finanzas (8)</button>
+          
+          <button class="btn-main ghost" style="padding:8px 16px;font-size:12px" onclick="openImgLightbox('assets/1e7be7a8e661291af2ff.jpg', 'EQUIPO MASSA GROUP · SEDE CAOBOS')">Foto Grupal ⛶</button>
+        </div>
+      </div>
+
+      <div class="team-cards-grid" id="teamCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 11: CLIENTES Y EMPRESAS ALIADAS ================= -->
+  <section class="slide" data-group="5" data-notes="[11 · CLIENTES QUE CONFÍAN EN NOSOTROS] Empresas líderes nacionales y regionales como Terpel, Dollarcity, Faranda Hotels, Construrama, Clínica Santa Ana y El Surtidor ya han confiado sus proyectos a Massa Group.">
+    <canvas class="slide-canvas" id="canvas_11" width="1600" height="782"></canvas>
+    <div class="slide-body">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag">10 · RESPALDO Y CONFIANZA</span>
+          <h2 class="sec-title">GRANDES MARCAS QUE CONFÍAN <em>en Massa Group.</em></h2>
+        </div>
+      </div>
+
+      <div class="logos-clean-grid">
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/f1859ea0e2752c3f3fff.jpg" alt="Terpel">
+            </div>
+            <div>
+              <b>Terpel</b>
+              <span>Infraestructura & Energía</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/3baf1937b50a82eaad1d.jpg" alt="Dollarcity">
+            </div>
+            <div>
+              <b>Dollarcity</b>
+              <span>Retail Multinacional</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/97b83828558ef4f73c60.jpg" alt="Faranda Hotels">
+            </div>
+            <div>
+              <b>Faranda Hotels</b>
+              <span>Hotelería 5 Estrellas</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/f2db6841a1f79dc7ca5d.jpg" alt="Construrama">
+            </div>
+            <div>
+              <b>Construrama</b>
+              <span>Red de Materiales</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/1a53571d9f55fb825e4c.jpg" alt="Clínica Santa Ana">
+            </div>
+            <div>
+              <b>Clínica Santa Ana</b>
+              <span>Infraestructura Hospitalaria</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/03a6cc35f111ffb42dc8.jpg" alt="El Surtidor">
+            </div>
+            <div>
+              <b>El Surtidor</b>
+              <span>Centros Comerciales</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/348e918241a95f62ab5b.jpg" alt="Grupo Surtitex">
+            </div>
+            <div>
+              <b>Grupo Surtitex</b>
+              <span>Industria & Comercio</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/70b28bc1a07cdc682b69.jpg" alt="VIWO Stay & Work">
+            </div>
+            <div>
+              <b>VIWO Stay & Work</b>
+              <span>Desarrollo Inmobiliario</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/d7e35974830e09e7e86a.jpg" alt="Palcasa">
+            </div>
+            <div>
+              <b>Palcasa</b>
+              <span>Agroindustria</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/c2e3580c76b08e49a4a2.jpg" alt="Río Campo">
+            </div>
+            <div>
+              <b>Río Campo</b>
+              <span>Sedes Corporativas</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/41c5eaf3d6f5757c99ff.jpg" alt="Ingolte S.A.">
+            </div>
+            <div>
+              <b>Ingolte S.A.</b>
+              <span>Clubes & Recreación</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/d1a8c823cb736f0fc2e1.jpg" alt="El Retén">
+            </div>
+            <div>
+              <b>El Retén</b>
+              <span>Comercio Automotriz</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/3488323144304386c684.jpg" alt="SynerFlow">
+            </div>
+            <div>
+              <b>SynerFlow</b>
+              <span>Inversiones Sinérgicas</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/0b625a52fd784c17616c.jpg" alt="Spezia">
+            </div>
+            <div>
+              <b>Spezia</b>
+              <span>Alta Gastronomía</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/55809659c7cd4682d6cd.jpg" alt="D'moda">
+            </div>
+            <div>
+              <b>D'moda</b>
+              <span>Retail & Moda</span>
+            </div>
+          </div>
+        
+          <div class="logo-clean-card">
+            <div class="logo-white-box">
+              <img src="assets/08e0f70f2622a1e1e70f.jpg" alt="Supermercado Alejandro">
+            </div>
+            <div>
+              <b>Supermercado Alejandro</b>
+              <span>Grandes Superficies</span>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 12: CIERRE CINEMATOGRÁFICO MASSA GROUP ================= -->
+  <section class="slide" data-group="5" data-notes="[12 · CIERRE Y PRÓXIMO PASO] Muchas gracias por tu tiempo. En Massa Group estamos listos para escuchar cada detalle de tu proyecto personal, acompañarte con nuestro equipo de 18 profesionales y brindarte una experiencia de construcción transparente, tecnológica y sin estrés.">
+    <canvas class="slide-canvas" id="canvas_12" width="1600" height="782"></canvas>
+    <div class="outro-stage">
+      <div class="outro-core-wrap">
+        <div class="outro-ring r1"></div>
+        <div class="outro-ring r2"></div>
+        <div class="outro-ring r3"></div>
+        <img class="outro-cube" src="assets/d97ae1b9d598fed2ae03.png" alt="Isotipo Massa Group">
+      </div>
+
+      <img class="outro-wordmark" src="assets/35fc8a9a4175bc62543e.png" alt="Massa Group">
+      <div class="outro-horizon-line"></div>
+
+      <h2 class="outro-headline">
+        TU VISIÓN MERECE SER CONSTRUIDA
+        <em>con el sello de Massa Group.</em>
+      </h2>
+
+      <div class="outro-pillars-row">
+        <div class="outro-pillar-card" onclick="goto(5)" style="cursor:pointer">
+          <small>01 · CERTEZA VISUAL</small>
+          <b>Diseño de Autor &amp; 3D</b>
+          <span>Recorres cada espacio en 3D y 360° antes de colocar el primer ladrillo.</span>
+        </div>
+        <div class="outro-pillar-card" onclick="goto(8)" style="cursor:pointer">
+          <small>02 · CERTEZA TÉCNICA Y FINANCIERA</small>
+          <b>Ingeniería &amp; Control ERP</b>
+          <span>Ingenieras residentes fijas en tu obra y presupuesto controlado en MASSA HUB.</span>
+        </div>
+        <div class="outro-pillar-card" onclick="goto(9)" style="cursor:pointer">
+          <small>03 · CERTEZA HUMANA</small>
+          <b>18 Profesionales Contigo</b>
+          <span>Un equipo completo y videos semanales de avance hasta entregarte las llaves.</span>
+        </div>
+      </div>
+
+      <div class="outro-contact-bar">
+        <div class="oc-items">
+          <div class="oc-item">
+            <small>DIRECCIÓN GENERAL</small>
+            <b>Arq. David Rodríguez · CEO</b>
+          </div>
+          <div class="oc-item">
+            <small>SEDE PRINCIPAL · CÚCUTA</small>
+            <b>Av. 2E #11-18, Edif. Holiday Incc Local 6, Caobos</b>
+          </div>
+          <div class="oc-item">
+            <small>CONTACTO &amp; REDES</small>
+            <b>WhatsApp: 313 305 1060 · @massa_arquitectos</b>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <a class="btn-main ghost" href="./contenido%20obras/PORTAFOLIO%20MASSA%20(2).pdf" download="PORTAFOLIO_MASSA_GROUP.pdf">⬇ Descargar Portafolio PDF</a>
+          <button class="btn-main" onclick="openLivePlatform('https://massa-3d-portal.vercel.app/', 'PORTAL MASSA HOME 3D')">🌐 Explorar Portal 3D</button>
+          <button class="btn-main ghost" onclick="goto(0)">↻ Inicio</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLEAN BOTTOM BAR ================= -->
+  <footer id="bottomBar">
+    <div class="dots-nav" id="dotsNav"></div>
+    <div class="step-controls">
+      <button class="ctrl-btn" onclick="prev()">◀ ANTERIOR</button>
+      <span id="pageNum">01 / 12</span>
+      <button class="ctrl-btn" onclick="next()">SIGUIENTE ▶</button>
+    </div>
+  </footer>
+
+  <!-- ================= OVERLAYS ================= -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Vista ampliada">
+    <div id="lightboxCaption"></div>
+  </div>
+
+  <div id="liveWebModal" onclick="if(event.target===this)closeLivePlatform()">
+    <div class="web-modal-box">
+      <div class="wm-header">
+        <strong id="liveModalTitle" style="font-family:var(--font-arch);font-size:18px;letter-spacing:0.06em;color:var(--massa)">PLATAFORMA EN VIVO</strong>
+        <div style="display:flex;gap:10px">
+          <a id="liveExternalAnchor" class="btn-main" href="https://massa-3d-portal.vercel.app/" target="_blank" rel="noopener" style="padding:7px 16px;font-size:12px">Abrir en Pestaña Nueva ↗</a>
+          <button class="ctrl-btn" onclick="closeLivePlatform()">Cerrar ✕</button>
+        </div>
+      </div>
+      <div class="wm-body">
+        <iframe id="liveModalIframe" src="about:blank" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <aside id="notesDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong style="font-family:var(--font-arch);font-size:15px;color:var(--massa);letter-spacing:0.1em">GUÍA DE ORADOR</strong>
+      <button class="icon-btn" style="padding:4px 10px;font-size:11px" onclick="toggleNotes()">Cerrar ✕</button>
+    </div>
+    <div id="notesContent" style="font-size:15px;line-height:1.55;color:var(--text)"></div>
+  </aside>
+</main>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+const stage = document.getElementById('stage');
+const dotsNav = document.getElementById('dotsNav');
+const pageNum = document.getElementById('pageNum');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const liveWebModal = document.getElementById('liveWebModal');
+const liveModalIframe = document.getElementById('liveModalIframe');
+const liveModalTitle = document.getElementById('liveModalTitle');
+const liveExternalAnchor = document.getElementById('liveExternalAnchor');
+const notesDrawer = document.getElementById('notesDrawer');
+const notesContent = document.getElementById('notesContent');
+
+let current = 0;
+
+const cleanResidential = [{"name":"Hacienda Club B4","area":"720 m²","loc":"Villa del Rosario","desc":"Residencia de lujo en piedra natural, madera y doble altura.","img":"assets/a23af962e5514369d75c.jpg","sheet":"assets/13c6d62a317f617e5f75.jpg","pdfPage":17},{"name":"Casa Ibiza F26","area":"515 m²","loc":"Condominio Ibiza","desc":"Diseño bioclimático de dos niveles con terraza y piscina.","img":"assets/35b3ac9b94b39fe88811.jpg","sheet":"assets/5aa236c922f1ed77d2cc.jpg","pdfPage":14},{"name":"Tramontti C43-C44","area":"398 m²","loc":"Villa del Rosario","desc":"Vivienda contemporánea sobre doble lote integrada al jardín.","img":"assets/e03d65fdeef998191932.jpg","sheet":"assets/2774f3c57c76223d6510.jpg","pdfPage":11},{"name":"Altos de Chinaquillo","area":"390 m²","loc":"Chinácota","desc":"Casa campestre de montaña con vistas panorámicas al bosque.","img":"assets/374b5f152d4b5a7c6cdf.jpg","sheet":"assets/2a1fde62afaf8103fa9b.jpg","pdfPage":8},{"name":"Hacienda Club A3","area":"370 m²","loc":"Villa del Rosario","desc":"Arquitectura cálida e interiorismo de autor a doble altura.","img":"assets/c5ccb49fef5c5969ddac.jpg","sheet":"assets/6abddc1fcc200f7fb13b.jpg","pdfPage":7},{"name":"Tramontti H12","area":"285 m²","loc":"Villa del Rosario","desc":"Volumetría moderna en dos plantas con zona social exterior.","img":"assets/b0fb2a9b04314ac045d9.jpg","sheet":"assets/85f246f8565118d3eb38.jpg","pdfPage":15},{"name":"Villa Catherine","area":"240 m²","loc":"Villa del Rosario","desc":"Comodidad absoluta desarrollada en un solo nivel sin escaleras.","img":"assets/39b34f1377443f957226.jpg","sheet":"assets/8ad7a9d921531c0ffe46.jpg","pdfPage":13},{"name":"Conjunto Ibiza","area":"1.475 m²","loc":"Villa del Rosario","desc":"Complejo residencial exclusivo con paisajismo tropical.","img":"assets/7702706e14a392c5bb25.jpg","sheet":"assets/1f6edd6373e471699c1e.jpg","pdfPage":18}];
+const cleanCommercial = [{"name":"Parque Santiago H.","area":"5.700 m²","loc":"Los Patios Km 8","desc":"Megaproyecto urbano recreativo y deportivo.","img":"assets/9805e6c862f662751bd2.jpg","sheet":"assets/fae936ce0b786c2b619d.jpg","pdfPage":12},{"name":"C.C. La Gran Vía","area":"5.390 m²","loc":"Cúcuta","desc":"Centro comercial y corporativo de cuatro niveles.","img":"assets/cdcdbba95a3f6357f976.jpg","sheet":"assets/3f015acd041165105aa1.jpg","pdfPage":3},{"name":"Hotel Faranda","area":"3.470 m²","loc":"Cúcuta","desc":"Torre hotelera 5 estrellas con terrazas ajardinadas.","img":"assets/7ca0c9f84be18e26d437.jpg","sheet":"assets/e729fc45969ae49d2f88.jpg","pdfPage":6},{"name":"C.C. El Surtidor","area":"2.500 m²","loc":"Cúcuta","desc":"Complejo comercial y plazoleta gastronómica.","img":"assets/136d8fa8ac17d7d8ef71.jpg","sheet":"assets/9f497ebc09913e7d157b.jpg","pdfPage":5},{"name":"Edificio Vdara","area":"1.500 m²","loc":"Cúcuta","desc":"Torre residencial multifamiliar de 12 niveles.","img":"assets/c4de164221e815d3a558.jpg","sheet":"assets/790228dcc01fd164ff62.jpg","pdfPage":4},{"name":"Edificio VIWO","area":"1.500 m²","loc":"Cúcuta","desc":"Suites ejecutivas y espacios de coworking.","img":"assets/c8a48339ba6204e8e27b.jpg","sheet":"assets/c94da5666670cd79ba0b.jpg","pdfPage":10},{"name":"Restaurante Nan King","area":"515 m²","loc":"Barranquilla","desc":"Arquitectura gastronómica de autor en la Costa Atlántica.","img":"assets/0572f8e421d4067f2a55.jpg","sheet":"assets/cfed74dfadfb9d757aae.jpg","pdfPage":9},{"name":"Oficinas Río Campo","area":"370 m²","loc":"Cúcuta","desc":"Diseño e interiorismo corporativo de alto nivel.","img":"assets/8ac346dd3a449c052b90.jpg","sheet":"assets/e8e8852d65b82ec5d8ab.jpg","pdfPage":16}];
+const simpleSteps = [{"num":"01","title":"Escucha & Diseño","short":"Diseñamos a la medida de tu lote y tu estilo de vida.","benefit":"Te entregamos planos arquitectónicos completos, diseño interior y más de 24 renders fotorrealistas."},{"num":"02","title":"Experiencia 3D y 360°","short":"Recorres tu proyecto en nuestra plataforma antes de construir.","benefit":"Entras a MASSA HOME desde tu celular o computador para caminar cada habitación en 360° y ver la maqueta 3D."},{"num":"03","title":"Obra Controlada","short":"Ingenieras residentes en campo y control en software propio.","benefit":"Supervisamos diariamente la construcción y controlamos cada actividad y gasto en nuestro sistema MASSA HUB."},{"num":"04","title":"Videos de Avance & Entrega","short":"Ves avanzar tu obra en video hasta recibir las llaves.","benefit":"Nuestro equipo audiovisual graba con drones y cámaras el progreso real de tu obra semana a semana."}];
+const simpleErp = [{"title":"1. Panel General de Obras","desc":"Monitoreo en vivo de nuestros 94 operarios activos y 15 proyectos en ejecución.","img":"assets/69d81fbf3eb13fdd0b83.jpg"},{"title":"2. Registro de Actividades","desc":"Cada actividad de obra se registra con fecha, contratista y cantidades exactas.","img":"assets/1996b6e910e8db3baf25.jpg"},{"title":"3. Revisión y Doble Firma","desc":"Todo pago exige firma de elaboración y firma de revisión técnica de ingeniería.","img":"assets/83f0c61e3cee5b742f2f.jpg"},{"title":"4. Personal Certificado","desc":"Directorio verificado de 76 maestros contratistas, arquitectos e ingenieros.","img":"assets/408c43b36fe9819626f0.jpg"},{"title":"5. Control de Anticipos","desc":"Cuentas claras y descuentos automáticos para evitar sobrecostos en tu proyecto.","img":"assets/ec7cb58a51f216427a4a.jpg"}];
+const simpleTeam = [{"label":"Arquitectura y Diseño (5)","members":[{"name":"David Rodríguez","role":"Arquitecto Jefe · CEO","img":"assets/58718ea64e109df71333.jpg"},{"name":"Miguel Flórez","role":"Arquitecto Senior","img":"assets/cf7a16a9f8f24cb2358a.jpg"},{"name":"Walther Beltrán","role":"Arquitecto Senior","img":"assets/9da4bf49317b826d4fc2.jpg"},{"name":"Catalina Omaña","role":"Arquitecta Junior","img":"assets/426d4a0237c9c93fb293.jpg"},{"name":"María J. León","role":"Arquitecta Junior","img":"assets/168c558b2b964f193e5e.jpg"}]},{"label":"Ingeniería de Obra (3)","members":[{"name":"Karla Peña","role":"Ingeniera Residente","img":"assets/b02cc1b5e9b40462b88c.jpg"},{"name":"Leidy Cárdenas","role":"Ingeniera Residente","img":"assets/6a8ebd434b75da0ec73b.jpg"},{"name":"Jean Arenas","role":"Seguridad en Obra (SST)","img":"assets/fb371051f4f0e6bcbc09.jpg"}]},{"label":"Software y Audiovisual (2)","members":[{"name":"Juan D. Figueroa","role":"Ingeniero Multimedia","img":"assets/b457fc64c7a605a6c6b2.jpg"},{"name":"David Galindo","role":"Director Audiovisual","img":"assets/b1bf9cf3d5f2674ed619.jpg"}]},{"label":"Administración y Finanzas (8)","members":[{"name":"Johana Rodríguez","role":"Directora Financiera","img":"assets/f19e2bd2d0d2e515f386.jpg"},{"name":"Jeymi Yáñez","role":"Directora Administrativa","img":"assets/f7687e6fb2604efe8b8f.jpg"},{"name":"Mónica Solano","role":"Psicóloga Organizacional","img":"assets/403e3b017a353223fb1c.jpg"},{"name":"Charol Morales","role":"Revisora Fiscal","img":"assets/92400d91c8ee4044bb5f.jpg"},{"name":"Yerson Suárez","role":"Contador Público","img":"assets/d7e7dd217d2b66377c27.jpg"},{"name":"Naida García","role":"Auxiliar Contable","img":"assets/51adeade1d6edbe4181b.jpg"},{"name":"Luisa Pájaro","role":"Auxiliar Contable","img":"assets/3f9802c2f64889f32e64.jpg"},{"name":"Ingrid Zabala","role":"Servicios Generales","img":"assets/de0a7a3d157c24ebf6e8.jpg"}]}];
+
+// Build bottom progress dots
+slides.forEach((_, idx) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (idx === 0 ? ' active' : '');
+  d.onclick = () => goto(idx);
+  dotsNav.appendChild(d);
+});
+
+function fit() {
+  const scale = Math.min(innerWidth / 1600, innerHeight / 900);
+  stage.style.transform = 'scale(' + scale + ')';
+  stage.style.left = ((innerWidth - 1600 * scale) / 2) + 'px';
+  stage.style.top = ((innerHeight - 900 * scale) / 2) + 'px';
+}
+addEventListener('resize', fit);
+fit();
+
+// Slide 03: Simple 4-Step Selector
+function selectSimpleStep(idx) {
+  const s = simpleSteps[idx];
+  if (!s) return;
+  document.querySelectorAll('#stepsGrid .step-card-clean').forEach((c, i) => c.classList.toggle('active', i === idx));
+  document.getElementById('stepBenefitText').innerHTML = '<strong>Paso ' + s.num + ' — ' + s.title + ':</strong> ' + s.benefit;
+}
+window.selectSimpleStep = selectSimpleStep;
+
+// Slide 04: Residential Gallery
+function selectRes(idx) {
+  const p = cleanResidential[idx];
+  if (!p) return;
+  document.querySelectorAll('#resMenu .g-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.getElementById('resPhoto').src = p.img;
+  document.getElementById('resName').textContent = p.name;
+  document.getElementById('resMeta').textContent = p.area + ' · ' + p.loc;
+  document.getElementById('resDesc').textContent = p.desc;
+  document.getElementById('resFullSheetBtn').onclick = () => openImgLightbox(p.sheet, p.name);
+  const pdfBtn = document.getElementById('resPdfLink');
+  if (pdfBtn) pdfBtn.href = './contenido%20obras/PORTAFOLIO%20MASSA%20(2).pdf#page=' + p.pdfPage;
+}
+window.selectRes = selectRes;
+
+// Slide 05: Commercial Gallery
+function selectCom(idx) {
+  const p = cleanCommercial[idx];
+  if (!p) return;
+  document.querySelectorAll('#comMenu .g-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.getElementById('comPhoto').src = p.img;
+  document.getElementById('comName').textContent = p.name;
+  document.getElementById('comMeta').textContent = p.area + ' · ' + p.loc;
+  document.getElementById('comDesc').textContent = p.desc;
+  document.getElementById('comFullSheetBtn').onclick = () => openImgLightbox(p.sheet, p.name);
+  const pdfBtn = document.getElementById('comPdfLink');
+  if (pdfBtn) pdfBtn.href = './contenido%20obras/PORTAFOLIO%20MASSA%20(2).pdf#page=' + p.pdfPage;
+}
+window.selectCom = selectCom;
+
+// Slide 09: ERP Gallery
+function selectCleanErp(idx) {
+  const m = simpleErp[idx];
+  if (!m) return;
+  document.querySelectorAll('#erpStack .erp-simple-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.getElementById('erpPhoto').src = m.img;
+  document.getElementById('erpCaptionTitle').textContent = m.title + ' — ' + m.desc;
+}
+window.selectCleanErp = selectCleanErp;
+
+// Slide 10: Team Gallery
+function selectCleanTeam(idx) {
+  const cat = simpleTeam[idx];
+  if (!cat) return;
+  document.querySelectorAll('#teamTabsRow .t-tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  const grid = document.getElementById('teamCardsGrid');
+  grid.className = 'team-cards-grid';
+  if (cat.members.length === 3) grid.classList.add('cols-3');
+  else if (cat.members.length === 2) grid.classList.add('cols-2');
+  else if (cat.members.length === 8) grid.classList.add('cols-8');
+
+  grid.innerHTML = cat.members.map(m => `
+    <article class="person-card" onclick="openImgLightbox('${m.img}', '${m.name} · ${m.role}')">
+      <div class="person-photo">
+        <img src="${m.img}" alt="${m.name}">
+      </div>
+      <div class="person-label">
+        <b>${m.name}</b>
+        <span>${m.role}</span>
+      </div>
+    </article>
+  `).join('');
+}
+window.selectCleanTeam = selectCleanTeam;
+selectCleanTeam(0);
+
+function drawSimpleVilla() {}
+window.drawSimpleVilla = drawSimpleVilla;
+
+// Lightbox & Live Web Modal
+function openImgLightbox(src, caption) {
+  lightboxImg.src = src;
+  lightboxCaption.textContent = caption || 'MASSA GROUP';
+  lightbox.classList.add('open');
+}
+function closeLightbox() { lightbox.classList.remove('open'); }
+window.openImgLightbox = openImgLightbox;
+window.closeLightbox = closeLightbox;
+
+function openLivePlatform(url, title, extUrl) {
+  liveModalTitle.textContent = title || 'PLATAFORMA EN VIVO';
+  liveModalIframe.src = url;
+  liveExternalAnchor.href = extUrl || url;
+  liveWebModal.classList.add('open');
+}
+function closeLivePlatform() {
+  liveWebModal.classList.remove('open');
+  liveModalIframe.src = 'about:blank';
+}
+window.openLivePlatform = openLivePlatform;
+window.closeLivePlatform = closeLivePlatform;
+
+function toggleNotes() { notesDrawer.classList.toggle('open'); }
+window.toggleNotes = toggleNotes;
+
+function playBrand() {
+  const v = document.getElementById('brandVideo');
+  if (!v) return;
+  v.currentTime = 0;
+  v.muted = false;
+  const p = v.play();
+  if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+}
+function replayBrand(e) { if (e) e.stopPropagation(); playBrand(); }
+window.replayBrand = replayBrand;
+
+function updateUI() {
+  const numStr = String(current + 1).padStart(2, '0');
+  pageNum.textContent = numStr + ' / ' + slides.length;
+  Array.from(dotsNav.children).forEach((d, i) => d.classList.toggle('active', i === current));
+  const grp = slides[current].dataset.group;
+  navPills.forEach(p => p.classList.toggle('active', p.dataset.group === grp));
+  notesContent.textContent = slides[current].dataset.notes || '';
+}
+
+function goto(idx) {
+  if (idx < 0 || idx >= slides.length || idx === current) return;
+  closeLightbox();
+  if (liveWebModal.classList.contains('open')) closeLivePlatform();
+  const v = document.getElementById('brandVideo');
+  if (v && current === 1) v.pause();
+
+  slides[current].classList.remove('active');
+  current = idx;
+  slides[current].classList.add('active');
+  if (current === 1) playBrand();
+  if (current === 11) drawSimpleVilla();
+  updateUI();
+}
+function next() { goto(current + 1); }
+function prev() { goto(current - 1); }
+function fullscreen() {
+  const el = document.documentElement;
+  if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.();
+}
+window.goto = goto;
+window.next = next;
+window.prev = prev;
+window.fullscreen = fullscreen;
+
+document.addEventListener('keydown', ev => {
+  if (ev.target.tagName === 'INPUT') return;
+  if (lightbox.classList.contains('open') || liveWebModal.classList.contains('open')) {
+    if (ev.key === 'Escape') { closeLightbox(); closeLivePlatform(); }
+    return;
+  }
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(ev.key)) { ev.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(ev.key)) { ev.preventDefault(); prev(); }
+  else if (ev.key === 'f' || ev.key === 'F') fullscreen();
+  else if (ev.key === 'n' || ev.key === 'N') toggleNotes();
+});
+
+// Subtle, Calm Architectural Drafting Lines in Background Canvas
+(function initCalmArchitecturalCanvases() {
+  const ctxMap = {};
+  for (let i = 1; i <= 12; i++) {
+    const c = document.getElementById('canvas_' + i);
+    if (c) ctxMap[i] = c.getContext('2d');
+  }
+
+  function render(now) {
+    const t = now * 0.0006;
+    const idx = current + 1;
+    const ctx = ctxMap[idx];
+    if (ctx) {
+      ctx.clearRect(0, 0, 1600, 782);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(245, 243, 238, 0.035)';
+      ctx.lineWidth = 1;
+      [260, 800, 1340].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 782); ctx.stroke(); });
+      [180, 580].forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1600, y); ctx.stroke(); });
+
+      if (idx === 1 || idx === 12) {
+        // Minimalist architectural compass rings & perspective rays behind Cover (Slide 1) and Outro (Slide 12)
+        const cy = idx === 12 ? 155 : 380;
+        ctx.translate(800, cy);
+        ctx.strokeStyle = 'rgba(212, 183, 117, 0.14)';
+        ctx.beginPath(); ctx.arc(0, 0, 220, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(156, 208, 26, 0.16)';
+        ctx.beginPath(); ctx.arc(0, 0, 310, t, t + Math.PI * 1.3); ctx.stroke();
+        if (idx === 12) {
+          for (let r = 0; r < 12; r++) {
+            const ang = (r / 12) * Math.PI * 2 + t * 0.25;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(ang) * 110, Math.sin(ang) * 110);
+            ctx.lineTo(Math.cos(ang) * 750, Math.sin(ang) * 750);
+            ctx.strokeStyle = 'rgba(156, 208, 26, 0.045)';
+            ctx.stroke();
+          }
+        }
+      } else if (idx === 3) {
+        // Gentle topographic contour lines
+        for (let l = 0; l < 4; l++) {
+          ctx.beginPath();
+          for (let x = 0; x <= 1600; x += 50) {
+            const y = 200 + l * 130 + Math.sin(x * 0.003 + t + l) * 16;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = 'rgba(212, 183, 117, 0.07)';
+          ctx.stroke();
+        }
+      } else {
+        // Subtle isometric wireframe cube in corner
+        ctx.translate(1430, 140);
+        ctx.strokeStyle = 'rgba(156, 208, 26, 0.08)';
+        const r = 75;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = t + (i * Math.PI) / 3;
+          const px = Math.cos(a) * r, py = Math.sin(a) * r * 0.6;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+})();
+
+(function checkUrlSlide() {
+  try {
+    const s = parseInt(new URLSearchParams(window.location.search).get('slide'), 10);
+    if (!isNaN(s) && s >= 1 && s <= slides.length) {
+      if (s > 1) goto(s - 1);
+    }
+  } catch (e) {}
+})();
+
+updateUI();
+</script>
+</body>
+</html>
