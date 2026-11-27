@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "MASSA GROUP · Presentación",
+  "short_name": "MASSA",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D0F0E",
+  "theme_color": "#0D0F0E",
+  "icons": [
+    { "src": "./app-icon.png", "sizes": "1080x1080", "type": "image/png", "purpose": "any" }
+  ]
+}

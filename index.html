@@ -2,7 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0F0E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MASSA">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./app-icon.png">
 <title>MASSA GROUP™ — Arquitectura, Ingeniería & Tecnología</title>
 <style>
 /* latin-ext */
@@ -225,6 +231,19 @@ html,body{
   -webkit-font-smoothing:antialiased;
 }
 button,input,select{font:inherit;color:inherit}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#fullscreenHelp{
+  position:fixed;inset:0;width:calc(100% - 32px);max-width:480px;
+  max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);
+  margin:auto;padding:24px;border:1px solid var(--bronze);border-radius:12px;
+  background:#0D0F0E;color:var(--text);overflow:auto;font-size:16px;line-height:1.5;
+}
+#fullscreenHelp::backdrop{background:rgba(0,0,0,.78)}
+#fullscreenHelp h2{margin:0 0 12px;font-size:22px;line-height:1.2}
+#fullscreenHelp p{margin:12px 0}
+#fullscreenHelp ol{padding-left:24px}
+#fullscreenHelp li{margin:10px 0}
+#fullscreenHelp button{min-height:44px;padding:10px 20px;border:0;border-radius:6px;background:var(--massa);color:#090b08;cursor:pointer;font-weight:700}
 
 #stage{
   position:absolute;width:1600px;height:900px;overflow:hidden;
@@ -734,7 +753,7 @@ button,input,select{font:inherit;color:inherit}
     <div class="nav-right">
       <a class="icon-btn" href="./contenido%20obras/PORTAFOLIO%20MASSA%20(2).pdf" target="_blank" rel="noopener" style="border-color:var(--bronze);color:var(--bronze);text-decoration:none" title="Abrir el archivo PDF original en máxima definición">📄 Portafolio PDF ↗</a>
       <button class="icon-btn" onclick="toggleNotes()" title="Guía de orador (Tecla N)">Guía (N)</button>
-      <button class="icon-btn" onclick="fullscreen()" title="Pantalla Completa (Tecla F)">Pantalla Completa ⛶</button>
+      <button id="fullscreenButton" class="icon-btn" onclick="fullscreen()" title="Pantalla Completa (Tecla F)">Pantalla Completa ⛶</button>
     </div>
   </header>
 
@@ -1577,6 +1596,17 @@ button,input,select{font:inherit;color:inherit}
   </aside>
 </main>
 
+<dialog id="fullscreenHelp" aria-labelledby="fullscreenHelpTitle" aria-describedby="fullscreenHelpText">
+  <h2 id="fullscreenHelpTitle">Ver a pantalla completa</h2>
+  <p id="fullscreenHelpText">En iPhone, abre la presentación desde la pantalla de inicio para verla sin las barras de Safari.</p>
+  <ol id="fullscreenIosSteps">
+    <li>Abre este enlace en <strong>Safari</strong> y toca <strong>Compartir</strong> (puede estar dentro del menú de la página).</li>
+    <li>Elige <strong>Agregar a Inicio</strong> o <strong>Añadir a pantalla de inicio</strong>. Si aparece <strong>Abrir como app web</strong>, actívalo y toca <strong>Agregar</strong>.</li>
+    <li>Vuelve a la pantalla de inicio y abre el icono <strong>MASSA</strong>. Gira el teléfono horizontalmente.</li>
+  </ol>
+  <button type="button" onclick="closeFullscreenHelp()" autofocus>Entendido</button>
+</dialog>
+
 <script>
 const slides = Array.from(document.querySelectorAll('.slide'));
 const navPills = Array.from(document.querySelectorAll('.nav-pill'));
@@ -1610,12 +1640,23 @@ slides.forEach((_, idx) => {
 });
 
 function fit() {
-  const scale = Math.min(innerWidth / 1600, innerHeight / 900);
+  const viewport = window.visualViewport;
+  // Keep pinch-to-zoom available; only refit the unzoomed viewport.
+  if (viewport && viewport.scale > 1.01) return;
+  const padding = getComputedStyle(document.body);
+  const left = parseFloat(padding.paddingLeft) || 0;
+  const right = parseFloat(padding.paddingRight) || 0;
+  const top = parseFloat(padding.paddingTop) || 0;
+  const bottom = parseFloat(padding.paddingBottom) || 0;
+  const width = Math.max(1, (viewport ? viewport.width : innerWidth) - left - right);
+  const height = Math.max(1, (viewport ? viewport.height : innerHeight) - top - bottom);
+  const scale = Math.min(width / 1600, height / 900);
   stage.style.transform = 'scale(' + scale + ')';
-  stage.style.left = ((innerWidth - 1600 * scale) / 2) + 'px';
-  stage.style.top = ((innerHeight - 900 * scale) / 2) + 'px';
+  stage.style.left = (left + (viewport ? viewport.offsetLeft : 0) + (width - 1600 * scale) / 2) + 'px';
+  stage.style.top = (top + (viewport ? viewport.offsetTop : 0) + (height - 900 * scale) / 2) + 'px';
 }
 addEventListener('resize', fit);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
 fit();
 
 // Slide 03: Simple 4-Step Selector
@@ -1758,18 +1799,68 @@ function goto(idx) {
 }
 function next() { goto(current + 1); }
 function prev() { goto(current - 1); }
-function fullscreen() {
-  const el = document.documentElement;
-  if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
-  else document.exitFullscreen?.();
+function isStandalone() {
+  return navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches;
 }
+function fullscreenRequest() {
+  const el = document.documentElement;
+  if (el.requestFullscreen && document.fullscreenEnabled !== false) return el.requestFullscreen;
+  if (el.webkitRequestFullscreen && document.webkitFullscreenEnabled !== false) return el.webkitRequestFullscreen;
+  return null;
+}
+function showFullscreenHelp() {
+  const help = document.getElementById('fullscreenHelp');
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const installed = isStandalone();
+  document.getElementById('fullscreenHelpText').textContent = installed
+    ? 'La presentación ya está abierta como una app, sin las barras del navegador. Gira el teléfono horizontalmente para verla mejor.'
+    : ios
+      ? 'En iPhone, Safari no permite activar esta vista con el botón. Abre la presentación desde la pantalla de inicio para verla sin las barras de Safari.'
+      : 'El navegador no permitió activar la pantalla completa. Prueba la opción de pantalla completa en el menú del navegador o abre el enlace directamente en Safari, Chrome o Edge.';
+  document.getElementById('fullscreenIosSteps').hidden = !ios || installed;
+  if (!help.open) {
+    if (help.showModal) help.showModal();
+    else help.setAttribute('open', '');
+  }
+}
+function closeFullscreenHelp() {
+  const help = document.getElementById('fullscreenHelp');
+  if (help.close) help.close();
+  else help.removeAttribute('open');
+}
+function syncFullscreenButton() {
+  const button = document.getElementById('fullscreenButton');
+  const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  button.textContent = isStandalone() ? 'Modo app ✓' : active ? 'Salir de pantalla completa' : fullscreenRequest() ? 'Pantalla Completa ⛶' : 'Ver sin barras ⛶';
+  button.title = button.textContent;
+}
+async function fullscreen() {
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) await exit.call(document);
+    } else if (isStandalone() || !fullscreenRequest()) {
+      showFullscreenHelp();
+    } else {
+      await fullscreenRequest().call(document.documentElement);
+    }
+  } catch (error) {
+    showFullscreenHelp();
+  }
+  syncFullscreenButton();
+}
+document.addEventListener('fullscreenchange', () => { syncFullscreenButton(); fit(); });
+document.addEventListener('webkitfullscreenchange', () => { syncFullscreenButton(); fit(); });
+syncFullscreenButton();
 window.goto = goto;
 window.next = next;
 window.prev = prev;
 window.fullscreen = fullscreen;
+window.closeFullscreenHelp = closeFullscreenHelp;
 
 document.addEventListener('keydown', ev => {
   if (ev.target.tagName === 'INPUT') return;
+  if (document.getElementById('fullscreenHelp').open) return;
   if (lightbox.classList.contains('open') || liveWebModal.classList.contains('open')) {
     if (ev.key === 'Escape') { closeLightbox(); closeLivePlatform(); }
     return;

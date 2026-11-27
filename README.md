@@ -8,4 +8,4 @@ Incluye las diapositivas interactivas, imágenes, tipografías y animación de m
 
 GitHub Pages debe publicar desde la rama `main`, carpeta `/(root)`.
 
-En un iPhone, abrir el enlace publicado en Safari y girar el teléfono horizontalmente.
+En un iPhone, abrir el enlace publicado en Safari y girar el teléfono horizontalmente. Para verlo sin las barras del navegador, usar Compartir > Agregar a Inicio y abrir el icono MASSA desde la pantalla de inicio. Activar "Abrir como app web" si aparece esa opción.
